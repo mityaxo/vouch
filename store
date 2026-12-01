@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mitya.xo — Orders, Vouches & Free Pilot ♡</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        periwinkle: {
+                            50: '#f5f6ff',
+                            100: '#ebebff',
+                            200: '#d8daff',
+                            300: '#b9beff',
+                            400: '#949aff',
+                            500: '#6f73f8',
+                            600: '#5554ec',
+                            700: '#4743d2',
+                            800: '#3b38aa',
+                            900: '#323286',
+                            950: '#1f1d52',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(145deg, #aeb6ff 0%, #c8ceff 30%, #dce1ff 60%, #a5afff 100%);
+            background-attachment: fixed;
+            color: #2c2857;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Dreamy Glassmorphism Panels */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 3px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 12px 32px rgba(71, 67, 210, 0.16), inset 0 0 16px rgba(255, 255, 255, 0.85);
+        }
+
+        .glass-subcard {
+            background: rgba(245, 246, 255, 0.82);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 6px 18px rgba(85, 84, 236, 0.1);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 14px rgba(71, 67, 210, 0.14);
+        }
+
+        /* Bubbly Buttons */
+        .btn-lavender {
+            background: linear-gradient(135deg, #7c82ff 0%, #5554ec 100%);
+            border: 2.5px solid #ffffff;
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(85, 84, 236, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.65);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-lavender:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 24px rgba(85, 84, 236, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.9);
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+            border: 2.5px solid #ffffff;
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(219, 39, 119, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.65);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-pink:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 24px rgba(219, 39, 119, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.9);
+        }
+
+        /* Section Banner Pill */
+        .section-ribbon {
+            background: linear-gradient(135deg, #6366f1 0%, #4743d2 100%);
+            border: 3px solid #ffffff;
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(71, 67, 210, 0.3), inset 0 2px 5px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Text Outline Effect */
+        .title-stroke {
+            text-shadow:
+                -2px -2px 0 #4743d2,
+                 2px -2px 0 #4743d2,
+                -2px  2px 0 #4743d2,
+                 2px  2px 0 #4743d2,
+                 0px  5px 12px rgba(71, 67, 210, 0.35);
+        }
+
+        /* Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+        }
+        .animate-float { animation: floatSlow 3.8s ease-in-out infinite; }
+        .animate-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+
+        /* Page Transition */
+        .page-view {
+            animation: fadeSlideIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #dce1ff; }
+        ::-webkit-scrollbar-thumb { background: #7c82ff; border-radius: 999px; border: 2px solid #eef0ff; }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-indigo-300 selection:text-indigo-950">
+
+    <!-- Decorative Floating Sparkles -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <span class="absolute top-14 left-[7%] text-white/80 text-2xl animate-twinkle">✦</span>
+        <span class="absolute top-36 right-[10%] text-indigo-100 text-3xl animate-twinkle" style="animation-delay:0.8s">✧</span>
+        <span class="absolute top-[45%] left-[4%] text-white/70 text-xl animate-twinkle" style="animation-delay:1.4s">✦</span>
+        <span class="absolute bottom-[28%] right-[6%] text-white/85 text-3xl animate-twinkle" style="animation-delay:0.4s">✦</span>
+        <span class="absolute bottom-24 left-[14%] text-pink-100 text-2xl animate-twinkle" style="animation-delay:1.9s">♡</span>
+    </div>
+
+    <!-- Compact brand + social bar (no page navigation links) -->
+    <header class="relative z-20 px-4 pt-4">
+        <div class="max-w-6xl mx-auto glass-card rounded-2xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <a href="#" onclick="navigateTo('home'); return false;" class="font-display text-2xl sm:text-3xl font-bold text-indigo-950 tracking-tight">mitya.xo <span class="text-pink-500">♡</span></a>
+            <nav aria-label="Social media" class="flex flex-wrap items-center justify-center gap-2">
+                <a href="https://www.instagram.com/mitya.xo/" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-3 py-2 text-xs sm:text-sm font-extrabold text-indigo-950 hover:bg-pink-50 transition"><i class="fa-brands fa-instagram text-pink-600 mr-1"></i> Instagram</a>
+                <a href="https://www.threads.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-3 py-2 text-xs sm:text-sm font-extrabold text-indigo-950 hover:bg-indigo-50 transition"><i class="fa-brands fa-threads text-indigo-600 mr-1"></i> Threads</a>
+                <a href="https://www.tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-3 py-2 text-xs sm:text-sm font-extrabold text-indigo-950 hover:bg-pink-50 transition"><i class="fa-brands fa-tiktok text-pink-600 mr-1"></i> TikTok</a>
+                <a href="https://youtube.com/@mityaxo?si=iIzswBEnWla0LBdD" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-3 py-2 text-xs sm:text-sm font-extrabold text-indigo-950 hover:bg-red-50 transition"><i class="fa-brands fa-youtube text-red-600 mr-1"></i> YouTube</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main class="max-w-6xl mx-auto px-4 pt-6 pb-12 relative z-10 space-y-12">
+
+        <!-- =========================================================
+             VIEW 1: HOME PAGE VIEW
+             ========================================================= -->
+        <div id="view-home" class="page-view space-y-12">
+
+            <!-- HERO SECTION WITH REPLACEABLE PROFILE PHOTO -->
+            <section class="glass-card rounded-[2rem] p-6 sm:p-10 relative overflow-hidden">
+                <!-- Soft ambient glows -->
+                <div class="absolute -top-12 -right-12 w-56 h-56 bg-indigo-300/40 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-56 h-56 bg-pink-300/40 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                    <!-- Left: Arched Anime Character / Custom Profile Photo Frame -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+                        <!-- Floating Speech Bubble -->
+                        <div class="self-start sm:ml-4 mb-3 glass-pill px-4 py-2 rounded-2xl border-2 border-indigo-200 shadow-md animate-float relative z-20">
+                            <p class="font-display font-bold text-indigo-950 text-xs sm:text-sm">
+                                Play more, Worry less <span class="text-pink-500">♡</span>
+                            </p>
+                            <div class="absolute -bottom-2 left-7 w-3.5 h-3.5 bg-white border-r-2 border-b-2 border-indigo-200 rotate-45"></div>
+                        </div>
+
+                        <!-- Portrait Frame -->
+                        <div class="relative group">
+                            <div class="w-64 h-72 sm:w-72 sm:h-80 rounded-t-full rounded-b-[2.2rem] p-2.5 bg-gradient-to-b from-white via-indigo-200 to-indigo-400 shadow-xl border-4 border-white">
+                                <div class="w-full h-full rounded-t-full rounded-b-[1.7rem] overflow-hidden bg-gradient-to-b from-indigo-950 via-indigo-900 to-periwinkle-950 relative flex items-center justify-center">
+                                    
+                                    <!-- Custom Uploaded Photo (hidden until set or loaded from localStorage) -->
+                                    <img id="hero-custom-photo" src="data:image/jpeg;base64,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" alt="mitya.xo Profile Photo" class="w-full h-full object-cover object-center">
+
+                                    <!-- Default Cute Anime Chibi Mascot SVG -->
+                                    <div id="hero-default-svg" class="hidden w-full h-full flex items-center justify-center p-3">
+                                        <svg class="w-full h-full drop-shadow-2xl" viewBox="0 0 300 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="150" cy="160" r="128" fill="url(#heroGlow)" opacity="0.55"/>
+                                            <defs>
+                                                <linearGradient id="heroGlow" x1="0" y1="0" x2="300" y2="320">
+                                                    <stop offset="0%" stop-color="#a5b4fc"/>
+                                                    <stop offset="100%" stop-color="#312e81"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <!-- Flowing Silver-Lavender Hair Back -->
+                                            <path d="M68 125 C 46 185, 38 265, 88 305 C 120 305, 180 305, 212 305 C 262 265, 254 185, 232 125 Z" fill="#c7d2fe"/>
+                                            <!-- Royal Coat -->
+                                            <path d="M88 242 L150 202 L212 242 L232 320 L68 320 Z" fill="#1e1b4b"/>
+                                            <path d="M118 220 L150 252 L182 220 L150 320 Z" fill="#3730a3"/>
+                                            <!-- Hydro Gem Brooch -->
+                                            <circle cx="150" cy="236" r="14" fill="#60a5fa" stroke="#fcd34d" stroke-width="3"/>
+                                            <polygon points="150,226 156,236 150,246 144,236" fill="#ffffff"/>
+                                            <!-- Face -->
+                                            <path d="M104 132 C 104 202, 196 202, 196 132 C 196 90, 104 90, 104 132 Z" fill="#fff1f2"/>
+                                            <!-- Eyes -->
+                                            <ellipse cx="130" cy="142" rx="12" ry="16" fill="#312e81"/>
+                                            <ellipse cx="170" cy="142" rx="12" ry="16" fill="#312e81"/>
+                                            <ellipse cx="130" cy="144" rx="6" ry="10" fill="#818cf8"/>
+                                            <ellipse cx="170" cy="144" rx="6" ry="10" fill="#818cf8"/>
+                                            <circle cx="126" cy="136" r="3.5" fill="#ffffff"/>
+                                            <circle cx="166" cy="136" r="3.5" fill="#ffffff"/>
+                                            <!-- Blush & Smile -->
+                                            <ellipse cx="118" cy="156" rx="8" ry="4" fill="#fb7185" opacity="0.35"/>
+                                            <ellipse cx="182" cy="156" rx="8" ry="4" fill="#fb7185" opacity="0.35"/>
+                                            <path d="M144 162 Q 150 167 156 162" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                                            <!-- Front Hair Bangs -->
+                                            <path d="M98 116 C 88 68, 150 48, 150 96 C 150 48, 212 68, 202 116 C 180 90, 160 122, 150 112 C 140 122, 120 90, 98 116 Z" fill="#e0e7ff"/>
+                                        </svg>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Right: Brand Headline, Trust Badges & Primary Actions -->
+                    <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5">
+                        <div class="space-y-2">
+                            <!-- Crown Accent -->
+                            <div class="inline-flex items-center gap-2 glass-pill px-3.5 py-1 rounded-full text-xs font-extrabold text-indigo-900">
+                                <svg class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                                </svg>
+                                <span>Malaysian Trusted Gaming Shop 🇲🇾</span>
+                            </div>
+
+                            <h1 class="font-display text-5xl sm:text-6xl font-bold text-white title-stroke tracking-tight flex items-center justify-center lg:justify-start gap-2">
+                                mitya.xo<span class="text-pink-300 text-4xl sm:text-5xl">♡</span>
+                            </h1>
+
+                            <p class="font-display text-lg sm:text-2xl font-semibold text-indigo-950">
+                                Orders, vouches & service reviews — all in one place ♡
+                            </p>
+                        </div>
+
+                        <!-- 3 Trust Badges -->
+                        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-lg">
+                            <div class="glass-subcard rounded-2xl p-2.5 sm:p-3 flex flex-col sm:flex-row items-center justify-center gap-2 text-center sm:text-left">
+                                <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <span class="text-xs font-extrabold text-indigo-950 leading-tight">Trusted & Secure</span>
+                            </div>
+                            <div class="glass-subcard rounded-2xl p-2.5 sm:p-3 flex flex-col sm:flex-row items-center justify-center gap-2 text-center sm:text-left">
+                                <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <span class="text-xs font-extrabold text-indigo-950 leading-tight">Instant Process</span>
+                            </div>
+                            <div class="glass-subcard rounded-2xl p-2.5 sm:p-3 flex flex-col sm:flex-row items-center justify-center gap-2 text-center sm:text-left">
+                                <div class="w-8 h-8 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-headset"></i>
+                                </div>
+                                <span class="text-xs font-extrabold text-indigo-950 leading-tight">Friendly Support</span>
+                            </div>
+                        </div>
+
+                        <!-- Threads / IG Contact Links Box -->
+                        <div class="glass-subcard rounded-2xl p-3.5 w-full max-w-lg space-y-2 text-left">
+                            <div class="flex items-center justify-between text-xs font-extrabold text-indigo-950">
+                                <span><i class="fa-brands fa-threads text-indigo-600 mr-1"></i> Contact & Follow on Threads / IG:</span>
+                                <span class="text-[11px] text-pink-600 font-bold">DM anytime ♡</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <a href="https://www.threads.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="bg-white/90 hover:bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs font-bold text-indigo-950 transition shadow-sm">
+                                    <span>Main: <strong class="text-indigo-600">@mitya.xo</strong></span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-indigo-400"></i>
+                                </a>
+                                <a href="https://www.threads.com/@lilacmitya.exe" target="_blank" rel="noopener noreferrer" class="bg-white/90 hover:bg-pink-50 border border-pink-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs font-bold text-indigo-950 transition shadow-sm">
+                                    <span>Alt (Backup): <strong class="text-pink-600">@lilacmitya.exe</strong></span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-pink-400"></i>
+                                </a>
+                                <a href="https://tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="bg-white/90 hover:bg-pink-50 border border-pink-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs font-bold text-indigo-950 transition shadow-sm sm:col-span-2">
+                                    <span><i class="fa-brands fa-tiktok mr-1"></i> TikTok: <strong class="text-pink-600">@mitya.xo</strong></span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-pink-400"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Quick CTA Buttons -->
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-1">
+                            <button type="button" onclick="navigateTo('genshin')" class="btn-lavender px-6 py-3 rounded-full font-display font-bold text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                                <span>✦ Place an Order</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                            <button type="button" onclick="navigateTo('robux')" class="btn-pink px-6 py-3 rounded-full font-display font-bold text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                                <span>◼ Order Robux</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OUR SERVICES SECTION (2 DISTINCT SERVICE CARDS OPENING DEDICATED PAGES) -->
+            <section id="services-section" class="glass-card rounded-[2rem] p-6 sm:p-10 relative">
+                <!-- Decorative Ribbon Bows Left & Right -->
+                <div class="hidden sm:block absolute -top-5 -left-4 text-indigo-500 drop-shadow-md transform -rotate-12 pointer-events-none" aria-hidden="true">
+                    <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
+                        <path d="M32 30 C18 14, 4 18, 10 32 C14 40, 26 36, 32 30 Z" fill="#818cf8" stroke="#fff" stroke-width="2.5"/>
+                        <path d="M32 30 C46 14, 60 18, 54 32 C50 40, 38 36, 32 30 Z" fill="#818cf8" stroke="#fff" stroke-width="2.5"/>
+                        <path d="M28 33 L18 52 L26 49 L31 35 Z" fill="#6366f1" stroke="#fff" stroke-width="2"/>
+                        <path d="M36 33 L46 52 L38 49 L33 35 Z" fill="#6366f1" stroke="#fff" stroke-width="2"/>
+                        <circle cx="32" cy="31" r="6" fill="#c7d2fe" stroke="#fff" stroke-width="2.5"/>
+                    </svg>
+                </div>
+                <div class="hidden sm:block absolute -top-5 -right-4 text-indigo-500 drop-shadow-md transform rotate-12 pointer-events-none" aria-hidden="true">
+                    <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
+                        <path d="M32 30 C18 14, 4 18, 10 32 C14 40, 26 36, 32 30 Z" fill="#818cf8" stroke="#fff" stroke-width="2.5"/>
+                        <path d="M32 30 C46 14, 60 18, 54 32 C50 40, 38 36, 32 30 Z" fill="#818cf8" stroke="#fff" stroke-width="2.5"/>
+                        <path d="M28 33 L18 52 L26 49 L31 35 Z" fill="#6366f1" stroke="#fff" stroke-width="2"/>
+                        <path d="M36 33 L46 52 L38 49 L33 35 Z" fill="#6366f1" stroke="#fff" stroke-width="2"/>
+                        <circle cx="32" cy="31" r="6" fill="#c7d2fe" stroke="#fff" stroke-width="2.5"/>
+                    </svg>
+                </div>
+
+                <!-- Ribbon Title -->
+                <div class="flex justify-center -mt-11 sm:-mt-14 mb-8">
+                    <div class="section-ribbon px-8 py-2.5 rounded-full font-display font-bold text-lg sm:text-2xl flex items-center gap-3">
+                        <span class="text-indigo-200 text-sm">✦</span>
+                        <span>Our Services</span>
+                        <span class="text-indigo-200 text-sm">✦</span>
+                    </div>
+                </div>
+
+                <!-- Two Side-by-Side Service Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+
+                    <!-- CARD 1: GENSHIN PILOT -->
+                    <div class="glass-subcard rounded-3xl p-6 sm:p-7 flex flex-col justify-between border-2 border-white hover:border-indigo-300 transition shadow-md group">
+                        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                            <!-- Custom Primogem SVG -->
+                            <div class="w-24 h-24 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-100 to-sky-100 border-2 border-white shadow-inner flex items-center justify-center group-hover:scale-105 transition">
+                                <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" fill="none">
+                                    <polygon points="50,6 64,36 94,50 64,64 50,94 36,64 6,50 36,36" fill="url(#primoOuter)" stroke="#ffffff" stroke-width="3"/>
+                                    <polygon points="50,18 60,40 82,50 60,60 50,82 40,60 18,50 40,40" fill="url(#primoInner)"/>
+                                    <polygon points="50,6 50,50 36,36" fill="#ffffff" opacity="0.45"/>
+                                    <polygon points="50,6 64,36 50,50" fill="#bae6fd" opacity="0.5"/>
+                                    <defs>
+                                        <linearGradient id="primoOuter" x1="6" y1="6" x2="94" y2="94">
+                                            <stop offset="0%" stop-color="#bae6fd"/>
+                                            <stop offset="50%" stop-color="#a5b4fc"/>
+                                            <stop offset="100%" stop-color="#f472b6"/>
+                                        </linearGradient>
+                                        <linearGradient id="primoInner" x1="18" y1="18" x2="82" y2="82">
+                                            <stop offset="0%" stop-color="#e0f2fe"/>
+                                            <stop offset="100%" stop-color="#c4b5fd"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="inline-block bg-indigo-100 text-indigo-700 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                                    🇲🇾 Malaysian Players Only
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-indigo-950">Genshin Pilot</h3>
+                                <p class="text-xs sm:text-sm text-indigo-900 font-semibold">
+                                    Pay What You Desire! World Quests, Daily Commissions & Archon Quests done safely.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-indigo-200/70 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <span class="text-xs font-extrabold text-indigo-700">From RM0.50 Upfront ♡</span>
+                            <button type="button" onclick="navigateTo('genshin')" class="w-full sm:w-auto btn-lavender px-6 py-2.5 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Order Genshin Pilot</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CARD 2: ROBLOX ROBUX -->
+                    <div class="glass-subcard rounded-3xl p-6 sm:p-7 flex flex-col justify-between border-2 border-white hover:border-pink-300 transition shadow-md group">
+                        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                            <!-- Custom Roblox Tilted Cube SVG -->
+                            <div class="w-24 h-24 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-100 to-purple-100 border-2 border-white shadow-inner flex items-center justify-center group-hover:scale-105 transition">
+                                <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" fill="none">
+                                    <g transform="rotate(14 50 50)">
+                                        <rect x="18" y="18" width="64" height="64" rx="10" fill="#27273f" stroke="#ffffff" stroke-width="3.5"/>
+                                        <rect x="41" y="41" width="18" height="18" rx="3" fill="#e0e7ff"/>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="inline-block bg-pink-100 text-pink-700 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                                    Fast & Safe Top-Up
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-indigo-950">Roblox Robux</h3>
+                                <p class="text-xs sm:text-sm text-indigo-900 font-semibold">
+                                    Top up via Username! Packages from 100 to 5,000 Robux (RM5.00 – RM185.00).
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-indigo-200/70 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <span class="text-xs font-extrabold text-pink-600">100 – 5,000 Robux ♡</span>
+                            <button type="button" onclick="navigateTo('robux')" class="w-full sm:w-auto btn-pink px-6 py-2.5 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Order Robux</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- VOUCH + ORDER HUB -->
+            <section id="order-vouch-hub" class="glass-card rounded-[2rem] p-6 sm:p-10 space-y-8">
+                <div class="text-center space-y-2">
+                    <div class="inline-flex items-center gap-2 section-ribbon rounded-full px-6 py-2 font-display font-bold text-lg">♡ mitya.xo service hub ♡</div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-indigo-950">Orders & Customer Vouches</h2>
+                    <p class="text-sm sm:text-base font-semibold text-indigo-800 max-w-2xl mx-auto">Place an order, check the free Genshin pilot slots, or leave a rating after your service is completed. Thank you for supporting mitya.xo!</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass-subcard rounded-3xl p-5 text-center space-y-3">
+                        <div class="mx-auto w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <h3 class="font-display text-xl font-bold text-indigo-950">Place an Order</h3>
+                        <p class="text-xs font-semibold text-indigo-800">Choose Genshin Pilot or Roblox Robux and fill out the order form.</p>
+                        <div class="flex flex-col gap-2">
+                            <button type="button" onclick="navigateTo('genshin')" class="btn-lavender rounded-full py-2.5 px-4 text-sm font-display font-bold">Order Genshin Pilot</button>
+                            <button type="button" onclick="navigateTo('robux')" class="btn-pink rounded-full py-2.5 px-4 text-sm font-display font-bold">Order Robux</button>
+                        </div>
+                    </div>
+
+                    <div class="glass-subcard rounded-3xl p-5 text-center space-y-3">
+                        <div class="mx-auto w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl"><i class="fa-solid fa-gift"></i></div>
+                        <h3 class="font-display text-xl font-bold text-indigo-950">Free Commission Check</h3>
+                        <p class="text-xs font-semibold text-indigo-800">Check the current free Genshin pilot availability before sending a request.</p>
+                        <div class="rounded-2xl border-2 border-pink-200 bg-pink-50 p-3">
+                            <div class="text-[11px] font-extrabold uppercase tracking-wide text-pink-700">Free pilot availability</div>
+                            <div class="font-display text-2xl font-bold text-pink-700">OPEN · 0/5</div>
+                            <div class="text-[11px] font-bold text-pink-700">slots claimed</div>
+                        </div>
+                        <button type="button" onclick="navigateTo('genshin')" class="btn-pink rounded-full py-2.5 px-4 text-sm font-display font-bold w-full">Check & Request Free Pilot</button>
+                        <p class="text-[10px] font-semibold text-indigo-600">Availability can change. Please confirm by DM before assuming a slot is reserved.</p>
+                    </div>
+
+                    <div class="glass-subcard rounded-3xl p-5 text-center space-y-3">
+                        <div class="mx-auto w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl"><i class="fa-solid fa-star"></i></div>
+                        <h3 class="font-display text-xl font-bold text-indigo-950">Vouch & Rate</h3>
+                        <p class="text-xs font-semibold text-indigo-800">Already ordered? Share your experience and leave a rating for my service.</p>
+                        <button type="button" onclick="scrollToShared('leave-vouch-section')" class="btn-lavender rounded-full py-2.5 px-4 text-sm font-display font-bold w-full">Leave a Vouch ♡</button>
+                        <button type="button" onclick="scrollToShared('testimonials-section')" class="bg-white border-2 border-indigo-200 rounded-full py-2.5 px-4 text-sm font-display font-bold text-indigo-800 w-full">Read Customer Vouches</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="leave-vouch-section" class="glass-card rounded-[2rem] p-6 sm:p-10 space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="section-ribbon inline-block rounded-full px-6 py-2 font-display font-bold text-lg">✦ Customer Vouch Form ✦</div>
+                    <h2 class="font-display text-3xl font-bold text-indigo-950">Rate My Service</h2>
+                    <p class="text-sm font-semibold text-indigo-800">Thank you for trusting mitya.xo! Fill this out after your order is completed. Your vouch will be prepared as a message you can send to me on TikTok.</p>
+                </div>
+                <form id="vouch-form" onsubmit="handleVouchSubmit(event)" class="glass-subcard rounded-3xl border-2 border-white p-5 sm:p-7 max-w-2xl mx-auto space-y-4">
+                    <div>
+                        <label for="vouch-name" class="block text-xs font-extrabold text-indigo-950 mb-1.5">Your name / username *</label>
+                        <input id="vouch-name" required maxlength="60" placeholder="@yourusername" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label for="vouch-service" class="block text-xs font-extrabold text-indigo-950 mb-1.5">Which service did you order? *</label>
+                        <select id="vouch-service" required class="w-full px-4 py-3 rounded-xl bg-white border-2 border-indigo-200 text-sm font-bold text-indigo-950 outline-none focus:border-indigo-500">
+                            <option value="">Choose your service</option>
+                            <option>Genshin Pilot — Free Commission</option>
+                            <option>Genshin Pilot — Paid Service</option>
+                            <option>Roblox Robux</option>
+                            <option>Other / General Service</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="vouch-rating" class="block text-xs font-extrabold text-indigo-950 mb-1.5">Your rating *</label>
+                        <select id="vouch-rating" required class="w-full px-4 py-3 rounded-xl bg-white border-2 border-indigo-200 text-sm font-bold text-indigo-950 outline-none focus:border-indigo-500">
+                            <option value="">Choose a rating</option>
+                            <option value="5/5 — ★★★★★">5/5 — ★★★★★</option>
+                            <option value="4/5 — ★★★★☆">4/5 — ★★★★☆</option>
+                            <option value="3/5 — ★★★☆☆">3/5 — ★★★☆☆</option>
+                            <option value="2/5 — ★★☆☆☆">2/5 — ★★☆☆☆</option>
+                            <option value="1/5 — ★☆☆☆☆">1/5 — ★☆☆☆☆</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="vouch-review" class="block text-xs font-extrabold text-indigo-950 mb-1.5">Your feedback / vouch *</label>
+                        <textarea id="vouch-review" required minlength="5" maxlength="600" rows="4" placeholder="Tell me about your experience with my service ♡" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 outline-none focus:border-indigo-500"></textarea>
+                    </div>
+                    <label class="flex items-start gap-2 text-xs font-bold text-indigo-950">
+                        <input id="vouch-permission" type="checkbox" required class="mt-0.5 accent-indigo-600">
+                        <span>I confirm this is my honest feedback, and I give mitya.xo permission to display my vouch publicly. *</span>
+                    </label>
+                    <button type="submit" class="w-full btn-pink py-3 rounded-2xl font-display font-bold">Generate Vouch & Copy ♡</button>
+                    <p class="text-[10px] text-center font-semibold text-indigo-600">This form does not publish automatically. It creates a copied message for you to send to mitya.xo on TikTok.</p>
+                </form>
+            </section>
+
+        </div>
+        <!-- END VIEW 1: HOME -->
+
+
+        <!-- =========================================================
+             VIEW 2: DEDICATED GENSHIN PILOT ORDER & INQUIRY PAGE
+             ========================================================= -->
+        <div id="view-genshin" class="hidden page-view space-y-8">
+            <!-- Top Back Navigation Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button type="button" onclick="navigateTo('home')" class="glass-pill hover:bg-white text-indigo-950 font-bold text-sm px-5 py-2.5 rounded-full flex items-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-arrow-left text-indigo-600"></i>
+                    <span>Back to Home</span>
+                </button>
+                <div class="glass-pill px-4 py-1.5 rounded-full text-xs font-extrabold text-indigo-900">
+                    ✦ Genshin Impact Piloting Service (MY 🇲🇾 Only)
+                </div>
+            </div>
+
+            <!-- FREE GENSHHIN PILOT SERVICE -->
+            <section class="glass-card rounded-[2rem] p-6 sm:p-8 space-y-6 border-4 border-pink-200">
+                <div class="text-center space-y-2">
+                    <div class="inline-block bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white px-6 py-2 rounded-full font-display font-bold text-xl sm:text-2xl border-2 border-white shadow-lg">♡ FREE PILOT SERVICE ♡</div>
+                    <p class="text-sm sm:text-base font-bold text-indigo-950">I'm currently offering a few Genshin pilot slots for free while I build experience and collect vouches. No payment required!</p>
+                    <div class="inline-flex items-center gap-2 bg-pink-100 border-2 border-pink-300 text-pink-700 rounded-full px-4 py-2 text-sm font-extrabold"><i class="fa-solid fa-unlock"></i> OPEN NOW · 0/5 SLOTS</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="glass-subcard rounded-2xl p-4 text-center"><div class="text-2xl">🗺️</div><p class="font-display font-bold text-indigo-950">Exploration</p><p class="text-xs text-indigo-800">Explore areas and help with map progress</p></div>
+                    <div class="glass-subcard rounded-2xl p-4 text-center"><div class="text-2xl">💎</div><p class="font-display font-bold text-indigo-950">Primo Farming</p><p class="text-xs text-indigo-800">Help collect Primogems through available activities</p></div>
+                    <div class="glass-subcard rounded-2xl p-4 text-center"><div class="text-2xl">✨</div><p class="font-display font-bold text-indigo-950">AQ / WQ</p><p class="text-xs text-indigo-800">Archon Quests and World Quests</p></div>
+                </div>
+                <div class="glass-subcard rounded-2xl p-4 text-xs sm:text-sm text-indigo-950 font-semibold space-y-1">
+                    <p>♡ Free for now — no payment is needed.</p><p>♡ Please allow a reasonable amount of time; rush requests are not accepted.</p><p>♡ Please be kind and patient with me, as this service is free and I'm not being paid. I'm doing my best to help everyone ♡</p>
+                </div>
+                <div class="max-w-2xl mx-auto glass-subcard rounded-3xl p-5 sm:p-7 space-y-4">
+                    <div class="text-center"><h3 class="font-display text-xl sm:text-2xl font-bold text-indigo-950">✦ Free Pilot Request Form ✦</h3><p class="text-xs text-indigo-800 font-semibold">Fill this in to create a request message for my Threads DM.</p></div>
+                    <form id="free-pilot-form" onsubmit="handleFreePilotSubmit(event)" class="space-y-3">
+                        <a href="https://tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl bg-pink-50 border border-pink-200 px-3 py-2 text-xs font-extrabold text-pink-700 hover:bg-pink-100 transition"><i class="fa-brands fa-tiktok"></i> Follow / contact on TikTok: @mitya.xo <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Threads / Instagram / TikTok Username *</label><input id="fp-handle" required type="text" placeholder="@yourname" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950"></div>
+                            <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Server *</label><select id="fp-server" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-bold text-indigo-950"><option>Asia</option><option>America</option><option>Europe</option><option>TW / HK / MO</option></select></div>
+                        </div>
+                        <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Service Requested *</label><select id="fp-service" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-bold text-indigo-950"><option>Exploration</option><option>Primogem Farming</option><option>Archon Quest (AQ)</option><option>World Quest (WQ)</option><option>Exploration + Primogem Farming</option><option>Multiple services (explain below)</option></select></div>
+                        <div><label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Details / Notes *</label><textarea id="fp-details" required rows="3" placeholder="Tell me which area, quest, or goal you need help with..." class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950"></textarea></div>
+                        <label class="flex items-start gap-2 text-xs font-bold text-indigo-950"><input type="checkbox" required class="mt-0.5 accent-indigo-600"><span>I understand this is a free service with limited slots, and I agree to be patient and respectful. Rush requests are not accepted.</span></label>
+                        <button type="submit" class="w-full btn-pink py-3 rounded-2xl font-display font-bold">Generate Free Pilot Request & Copy ♡</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Main Genshin Pilot Container -->
+            <section class="glass-card rounded-[2rem] p-6 sm:p-10 space-y-8">
+                <div class="text-center space-y-2 max-w-2xl mx-auto">
+                    <div class="inline-block section-ribbon px-7 py-2 rounded-full font-display font-bold text-xl sm:text-2xl">
+                        ✦ GENSHIN PILOT SERVICE ! ♡ ✦
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-indigo-950 pt-2">
+                        Hii! I'm offering Genshin Impact piloting services to build reputation, gain experience, and earn customers' trust before introducing fixed prices in the future! +°𐐪♡
+                    </p>
+                </div>
+
+                <!-- 2x2 Flyer Information Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Pay What You Desire -->
+                    <div class="glass-subcard rounded-3xl p-5 sm:p-6 space-y-2.5">
+                        <div class="inline-block bg-indigo-600 text-white font-display font-bold text-xs sm:text-sm px-4 py-1 rounded-full">
+                            {a PAY WHAT YOU DESIRE 8}
+                        </div>
+                        <p class="text-xs sm:text-sm text-indigo-950 font-semibold leading-relaxed">
+                            For now, I'm only accepting <strong>Malaysian players 🇲🇾</strong> because I want to build up my reputation, gain experience, and earn customers' trust before introducing fixed prices in the future.
+                        </p>
+                    </div>
+
+                    <!-- Services I Accept -->
+                    <div class="glass-subcard rounded-3xl p-5 sm:p-6 space-y-2.5">
+                        <div class="inline-block bg-indigo-600 text-white font-display font-bold text-xs sm:text-sm px-4 py-1 rounded-full">
+                            {a SERVICES I ACCEPT : 8}
+                        </div>
+                        <ul class="space-y-1.5 text-sm font-bold text-indigo-950">
+                            <li class="flex items-center gap-2"><span class="text-indigo-500">✩</span> World Quests</li>
+                            <li class="flex items-center gap-2"><span class="text-indigo-500">✩</span> Daily Commissions</li>
+                            <li class="flex items-center gap-2"><span class="text-indigo-500">✩</span> Archon Quests</li>
+                        </ul>
+                    </div>
+
+                    <!-- Archon Quest Conditions -->
+                    <div class="glass-subcard rounded-3xl p-5 sm:p-6 space-y-2.5">
+                        <div class="inline-block bg-indigo-600 text-white font-display font-bold text-xs sm:text-sm px-4 py-1 rounded-full">
+                            {a ARCHON QUEST CONDITIONS : 8}
+                        </div>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-indigo-950 font-semibold">
+                            <li class="flex items-start gap-2"><span class="text-indigo-500 mt-0.5">✩</span><span>Archon Quests with normal enemies and combat encounters are accepted.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-indigo-500 mt-0.5">✩</span><span>Archon Quests involving major boss fights are also accepted, but require a different upfront payment.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-indigo-500 mt-0.5">✩</span><span>A boss fight specifically means a boss battle that is part of the Archon Quest itself (normal enemy encounters do <strong>NOT</strong> count).</span></li>
+                            <li class="flex items-start gap-2"><span class="text-pink-500 mt-0.5">✩</span><span>Please inform me beforehand if your requested Archon Quest contains a boss battle.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Payment Info -->
+                    <div class="glass-subcard rounded-3xl p-5 sm:p-6 space-y-2.5">
+                        <div class="inline-block bg-indigo-600 text-white font-display font-bold text-xs sm:text-sm px-4 py-1 rounded-full">
+                            {a PAYMENT INFO : 8}
+                        </div>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-indigo-950 font-semibold">
+                            <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">✩</span><span>Regular quests (World Quests, Daily Commissions & Archon Quests without boss fights): <strong class="text-indigo-700">RM0.50 upfront</strong>.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-pink-500 mt-0.5">✩</span><span>Archon Quests involving boss fights: <strong class="text-pink-600">RM10 upfront</strong>.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-indigo-500 mt-0.5">✩</span><span>After completing regular quests, you can pay whatever amount you desire!</span></li>
+                            <li class="flex items-start gap-2"><span class="text-indigo-500 mt-0.5">✩</span><span>Upfront payment must be made before I start working on your account.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interactive Genshin Pilot Inquiry Form -->
+                <div class="glass-subcard rounded-3xl p-6 sm:p-8 border-2 border-indigo-300 max-w-2xl mx-auto space-y-5">
+                    <div class="text-center space-y-1">
+                        <h3 class="font-display text-2xl font-bold text-indigo-950">✦ Genshin Pilot Inquiry Form ✦</h3>
+                        <p class="text-xs text-indigo-800 font-semibold">Fill in your details below to generate a ready-to-send inquiry slip for Threads DM!</p>
+                    </div>
+
+                    <form id="genshin-inquiry-form" onsubmit="handleGenshinSubmit(event)" class="space-y-4">
+                        <a href="https://tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl bg-pink-50 border border-pink-200 px-3 py-2 text-xs font-extrabold text-pink-700 hover:bg-pink-100 transition"><i class="fa-brands fa-tiktok"></i> Follow / contact on TikTok: @mitya.xo <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Threads / Instagram / TikTok Username *</label>
+                                <input type="text" id="g-handle" required placeholder="e.g. @yourname" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 focus:border-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Server *</label>
+                                <select id="g-server" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-bold text-indigo-950 focus:border-indigo-500 outline-none">
+                                    <option value="Asia">Asia</option>
+                                    <option value="America">America</option>
+                                    <option value="Europe">Europe</option>
+                                    <option value="TW / HK / MO">TW / HK / MO</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Quest Type *</label>
+                            <select id="g-quest-type" onchange="updateGenshinUpfront()" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-bold text-indigo-950 focus:border-indigo-500 outline-none">
+                                <option value="World Quest (RM0.50 Upfront + Pay What You Desire)">World Quest (RM0.50 Upfront + Pay What You Desire)</option>
+                                <option value="Daily Commissions (RM0.50 Upfront + Pay What You Desire)">Daily Commissions (RM0.50 Upfront + Pay What You Desire)</option>
+                                <option value="Archon Quest - No Boss (RM0.50 Upfront + Pay What You Desire)">Archon Quest - No Boss (RM0.50 Upfront + Pay What You Desire)</option>
+                                <option value="Archon Quest - With Boss Fight (RM10.00 Upfront)">Archon Quest - With Boss Fight (RM10.00 Upfront)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Quest Details & Notes *</label>
+                            <textarea id="g-details" rows="3" required placeholder="Mention the exact Archon Quest Act / World Quest name, and confirm if there is any major boss fight..." class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 focus:border-indigo-500 outline-none"></textarea>
+                        </div>
+
+                        <!-- Upfront Summary Pill -->
+                        <div class="bg-indigo-100/80 border border-indigo-300 rounded-2xl p-3.5 flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-indigo-950">Required Upfront Payment:</span>
+                            <span id="g-upfront-display" class="font-display font-bold text-base text-indigo-700">RM0.50 Upfront (+ Pay What You Desire after)</span>
+                        </div>
+
+                        <!-- Payment Tier & Eligibility Acknowledgment -->
+                        <div class="space-y-2 text-xs font-bold text-indigo-950">
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-indigo-600">
+                                <span>I confirm I am a <strong>Malaysian player 🇲🇾</strong> and understand that upfront payment (RM0.50 for regular quests / RM10 for boss fights) is required before piloting starts.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-indigo-600">
+                                <span>I confirm my request does <strong>NOT</strong> include Spiral Abyss, artifact farming, material farming, or domain farming.</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full btn-lavender py-3.5 rounded-2xl font-display font-bold text-base flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Generate Inquiry & Copy Slip ♡</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <!-- END VIEW 2: GENSHIN PILOT PAGE -->
+
+
+        <!-- =========================================================
+             VIEW 3: DEDICATED ROBLOX ROBUX ORDER PAGE
+             ========================================================= -->
+        <div id="view-robux" class="hidden page-view space-y-8">
+            <!-- Top Back Navigation Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button type="button" onclick="navigateTo('home')" class="glass-pill hover:bg-white text-indigo-950 font-bold text-sm px-5 py-2.5 rounded-full flex items-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-arrow-left text-indigo-600"></i>
+                    <span>Back to Home</span>
+                </button>
+                <div class="glass-pill px-4 py-1.5 rounded-full text-xs font-extrabold text-pink-700">
+                    ◼ Robux Via Username Pricelist & Order Form
+                </div>
+            </div>
+
+            <!-- Main Robux Page Container -->
+            <section class="glass-card rounded-[2rem] p-6 sm:p-10 space-y-8">
+                <div class="text-center space-y-2">
+                    <div class="inline-block section-ribbon px-7 py-2 rounded-full font-display font-bold text-xl sm:text-2xl">
+                        ✦ ROBLOX PRICELIST (VIA USERNAME) ✦
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-indigo-900 pt-1">
+                        Tap any Robux package below to select it automatically in the order form!
+                    </p>
+                </div>
+
+                <!-- Interactive Clickable Pricelist Grid (15 Packages) -->
+                <div id="robux-pricelist-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                    <!-- Populated via JS for crisp state syncing -->
+                </div>
+
+                <!-- IMPORTANT WARNINGS & REQUIREMENTS (MUST READ BEFORE ORDERING) -->
+                <div class="glass-subcard rounded-3xl p-5 sm:p-7 border-2 border-pink-300 bg-pink-50/40 space-y-4">
+                    <div class="flex items-center gap-2.5 border-b border-pink-200 pb-2.5">
+                        <span class="w-8 h-8 rounded-full bg-pink-500 text-white flex items-center justify-center font-bold shrink-0">!</span>
+                        <div>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-indigo-950">PLEASE READ ALL WARNINGS BEFORE ORDERING !</h3>
+                            <p class="text-xs text-indigo-900 font-semibold">Make sure your Roblox account meets every requirement below to avoid delays:</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                        <div class="bg-white/90 rounded-2xl p-4 border border-indigo-200 space-y-1">
+                            <div class="font-display font-bold text-indigo-700">{a AGE ELIGIBILITY 8}✦</div>
+                            <p class="text-indigo-950 font-semibold">Your Roblox account must meet the <strong>18–20 age requirement</strong>. Check your account's age eligibility before placing an order.</p>
+                        </div>
+                        <div class="bg-white/90 rounded-2xl p-4 border border-indigo-200 space-y-1">
+                            <div class="font-display font-bold text-indigo-700">{a TWO-STEP VERIFICATION (2SV) 8}✦</div>
+                            <p class="text-indigo-950 font-semibold">Your Roblox account <strong>MUST have Two-Step Verification (2SV) enabled through email</strong>. Please enable it before purchasing.</p>
+                        </div>
+                        <div class="bg-white/90 rounded-2xl p-4 border border-indigo-200 space-y-1">
+                            <div class="font-display font-bold text-indigo-700">{a DAILY ROBUX LIMIT 8}</div>
+                            <p class="text-indigo-950 font-semibold">Check your account's <strong>daily Robux purchase limit</strong> to make sure your account can receive the amount you intend to purchase.</p>
+                        </div>
+                        <div class="bg-white/90 rounded-2xl p-4 border border-pink-300 space-y-1">
+                            <div class="font-display font-bold text-pink-600">{a SCREENSHOT PROOF IS REQUIRED (3) 8}✦</div>
+                            <p class="text-indigo-950 font-semibold">You <strong>MUST provide 3 screenshots</strong> showing: (1) Account age eligibility, (2) Enabled email 2SV, and (3) Daily Robux purchase limit. <strong>Hide sensitive personal info</strong> (email address & codes)!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Robux Order Form -->
+                <div class="glass-subcard rounded-3xl p-6 sm:p-8 border-2 border-pink-300 max-w-2xl mx-auto space-y-5">
+                    <div class="text-center space-y-1">
+                        <h3 class="font-display text-2xl font-bold text-indigo-950">✦ Robux Order Form (Via Username) ✦</h3>
+                        <p class="text-xs text-indigo-800 font-semibold">Please double-check all your information before submitting your order!</p>
+                    </div>
+
+                    <form id="robux-order-form" onsubmit="handleRobuxSubmit(event)" class="space-y-4">
+                        <a href="https://tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl bg-pink-50 border border-pink-200 px-3 py-2 text-xs font-extrabold text-pink-700 hover:bg-pink-100 transition"><i class="fa-brands fa-tiktok"></i> Follow / contact on TikTok: @mitya.xo <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Roblox Username *</label>
+                                <input type="text" id="r-username" required placeholder="Exact @username" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 focus:border-pink-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Display Name *</label>
+                                <input type="text" id="r-display" required placeholder="Your display name" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 focus:border-pink-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Threads / Instagram / TikTok Username *</label>
+                            <input type="text" id="r-social-handle" required placeholder="@yourname" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 focus:border-pink-500 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Amount of Robux *</label>
+                            <select id="r-package-select" onchange="syncRobuxChipFromSelect()" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-pink-300 text-sm font-extrabold text-pink-700 focus:border-pink-500 outline-none">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-indigo-950 uppercase mb-1">Roblox Profile Link *</label>
+                            <input type="url" id="r-profile-link" required placeholder="https://www.roblox.com/users/12345678/profile" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-200 text-sm font-semibold text-indigo-950 focus:border-pink-500 outline-none">
+                        </div>
+
+                        <!-- 3 Screenshot Proof Confirmations -->
+                        <div class="bg-white/90 rounded-2xl p-4 border border-indigo-200 space-y-2.5">
+                            <p class="text-xs font-extrabold text-indigo-950 uppercase">Required Screenshot Proof Checklist (3 Screenshots):</p>
+                            <label class="flex items-start gap-2.5 text-xs font-bold text-indigo-900 cursor-pointer">
+                                <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-pink-600">
+                                <span>Screenshot 1: My account meets the <strong>18–20 age eligibility</strong> requirement.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs font-bold text-indigo-900 cursor-pointer">
+                                <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-pink-600">
+                                <span>Screenshot 2: My account has <strong>Email Two-Step Verification (2SV)</strong> enabled.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs font-bold text-indigo-900 cursor-pointer">
+                                <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-pink-600">
+                                <span>Screenshot 3: My <strong>Daily Robux purchase limit</strong> can receive this amount, and I have <strong>hidden sensitive info</strong> (email & verification codes).</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full btn-pink py-3.5 rounded-2xl font-display font-bold text-base flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Generate Robux Order & Copy Slip ♡</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <!-- END VIEW 3: ROBUX ORDER PAGE -->
+
+
+        <!-- =========================================================
+             SHARED SECTIONS (VISIBLE ACROSS ALL VIEWS)
+             1. RULES & REMINDERS SUMMARY
+             2. CUSTOMER TESTIMONIALS CAROUSEL
+             3. NEW FAQ ACCORDION SECTION
+             ========================================================= -->
+
+        <!-- SHARED SECTION 1: RULES & REMINDERS -->
+        <section id="rules-section" class="glass-card rounded-[2rem] p-6 sm:p-9 relative">
+            <div class="flex justify-center -mt-11 sm:-mt-13 mb-6">
+                <div class="section-ribbon px-7 py-2 rounded-full font-display font-bold text-lg sm:text-xl flex items-center gap-2.5">
+                    <span class="text-indigo-200 text-xs">✦</span>
+                    <span>Rules & Reminders</span>
+                    <span class="text-indigo-200 text-xs">✦</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <div class="glass-subcard rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-pink-500 font-bold text-base">✩</span>
+                    <p class="text-xs sm:text-sm font-bold text-indigo-950"><strong>Malaysian players only 🇲🇾</strong> for Genshin piloting while building shop trust & reputation.</p>
+                </div>
+                <div class="glass-subcard rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-indigo-500 font-bold text-base">✩</span>
+                    <p class="text-xs sm:text-sm font-bold text-indigo-950">Provide complete quest details or all <strong>3 Robux eligibility screenshots</strong> before booking.</p>
+                </div>
+                <div class="glass-subcard rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-pink-500 font-bold text-base">✩</span>
+                    <p class="text-xs sm:text-sm font-bold text-indigo-950">No Spiral Abyss, artifact farming, material farming, or domain farming for now.</p>
+                </div>
+                <div class="glass-subcard rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-indigo-500 font-bold text-base">✩</span>
+                    <p class="text-xs sm:text-sm font-bold text-indigo-950">Please double-check your server, username, and requested service before submitting your form.</p>
+                </div>
+                <div class="glass-subcard rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-pink-500 font-bold text-base">✩</span>
+                    <p class="text-xs sm:text-sm font-bold text-indigo-950">I reserve the right to decline requests I am uncomfortable with or incomplete orders.</p>
+                </div>
+                <div class="glass-subcard rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-indigo-500 font-bold text-base">✩</span>
+                    <p class="text-xs sm:text-sm font-bold text-indigo-950">Please be patient and kind — I'm still learning, and this free service is unpaid. Thank you for supporting my small shop ♡</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHARED SECTION 2: CUSTOMER TESTIMONIALS CAROUSEL -->
+        <section id="testimonials-section" class="glass-card rounded-[2rem] p-6 sm:p-10 relative">
+            <div class="flex justify-center -mt-11 sm:-mt-14 mb-8">
+                <div class="section-ribbon px-8 py-2.5 rounded-full font-display font-bold text-lg sm:text-2xl flex items-center gap-3">
+                    <span class="text-indigo-200 text-sm">✦</span>
+                    <span>Customer Testimonials</span>
+                    <span class="text-indigo-200 text-sm">✦</span>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+                    <!-- Left Customer Bubble -->
+                    <div class="w-full md:w-1/3 flex flex-col items-center md:items-end text-center md:text-right order-2 md:order-1">
+                        <div class="glass-subcard p-4 sm:p-5 rounded-3xl border-2 border-white shadow-md w-full">
+                            <p id="testi-left-msg" class="text-indigo-950 font-bold text-sm">
+                                "ada masukk , thankyouu awaknyaaa 💕💕"
+                            </p>
+                            <span id="testi-left-user" class="block text-indigo-600 font-extrabold text-xs mt-2">
+                                - vqnillaaa ♡
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Center Proof Notification Card with Prev/Next Controls -->
+                    <div class="w-full md:w-1/3 flex items-center justify-center gap-2.5 order-1 md:order-2">
+                        <button type="button" onclick="changeTestimonial(-1)" aria-label="Previous Testimonial" class="w-9 h-9 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-md shrink-0 transition cursor-pointer">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+
+                        <div class="w-56 sm:w-64 rounded-3xl bg-slate-900 p-3 border-4 border-indigo-300 shadow-2xl text-white space-y-3">
+                            <div class="flex items-center justify-between text-[10px] text-slate-400 border-b border-slate-800 pb-1.5">
+                                <span class="font-bold">Notifications</span>
+                                <span class="text-emerald-400 font-bold">● Verified Proof</span>
+                            </div>
+
+                            <div class="bg-slate-800/80 rounded-2xl p-3 border border-slate-700 space-y-1.5 text-left">
+                                <div class="flex items-center justify-between">
+                                    <span id="testi-proof-badge" class="text-[11px] font-extrabold text-indigo-300">Roblox Robux</span>
+                                    <span id="testi-proof-amount" class="text-[11px] font-extrabold text-pink-300">Completed</span>
+                                </div>
+                                <p id="testi-proof-detail" class="text-xs font-bold text-white leading-snug">
+                                    Robux top-up credited via username!
+                                </p>
+                                <p id="testi-proof-buyer" class="text-[10px] text-slate-400">
+                                    Customer: vqnillaaa ♡
+                                </p>
+                            </div>
+
+                            <div class="bg-indigo-950/90 rounded-xl p-2.5 border border-indigo-500/40 flex items-center gap-2 text-left">
+                                <div class="w-6 h-6 rounded-full bg-indigo-500 flex items-center justify-center text-[10px] font-bold shrink-0">♡</div>
+                                <div class="min-w-0">
+                                    <p class="text-[10px] font-bold text-indigo-200">mitya.xo</p>
+                                    <p id="testi-proof-note" class="text-[10px] text-white truncate">sama2, thank you beli kat saya 💕</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="changeTestimonial(1)" aria-label="Next Testimonial" class="w-9 h-9 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-md shrink-0 transition cursor-pointer">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Right Seller Bubble -->
+                    <div class="w-full md:w-1/3 flex flex-col items-center md:items-start text-center md:text-left order-3">
+                        <div class="glass-subcard p-4 sm:p-5 rounded-3xl border-2 border-white shadow-md w-full">
+                            <p id="testi-right-msg" class="text-indigo-950 font-bold text-sm">
+                                "sama2, tq beli kat saya ♡"
+                            </p>
+                            <span id="testi-right-user" class="block text-pink-600 font-extrabold text-xs mt-2">
+                                - mitya.xo ♡
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Pagination Dots -->
+                <div class="flex justify-center gap-2 mt-6">
+                    <button type="button" onclick="setTestimonial(0)" class="testi-dot w-3 h-3 rounded-full bg-indigo-600 transition-all cursor-pointer" aria-label="Slide 1"></button>
+                    <button type="button" onclick="setTestimonial(1)" class="testi-dot w-3 h-3 rounded-full bg-indigo-300 transition-all cursor-pointer" aria-label="Slide 2"></button>
+                    <button type="button" onclick="setTestimonial(2)" class="testi-dot w-3 h-3 rounded-full bg-indigo-300 transition-all cursor-pointer" aria-label="Slide 3"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHARED SECTION 3: NEW FAQ ACCORDION SECTION -->
+        <section id="faq-section" class="glass-card rounded-[2rem] p-6 sm:p-10 relative">
+            <div class="flex justify-center -mt-11 sm:-mt-14 mb-8">
+                <div class="section-ribbon px-8 py-2.5 rounded-full font-display font-bold text-lg sm:text-2xl flex items-center gap-3">
+                    <span class="text-indigo-200 text-sm">✦</span>
+                    <span>Frequently Asked Questions (FAQ)</span>
+                    <span class="text-indigo-200 text-sm">✦</span>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-3.5" id="faq-accordion">
+                <!-- FAQ Item 1 -->
+                <div class="glass-subcard rounded-2xl overflow-hidden border-2 border-white">
+                    <button type="button" onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-sm sm:text-base text-indigo-950 hover:bg-white/60 transition cursor-pointer">
+                        <span>1. How do I place an order and send proof?</span>
+                        <i id="faq-icon-0" class="fa-solid fa-chevron-down text-indigo-600 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-body-0" class="px-5 pb-4 text-xs sm:text-sm text-indigo-900 font-semibold leading-relaxed border-t border-indigo-100 pt-3">
+                        Click <strong>Order Genshin Pilot</strong> or <strong>Order Robux</strong> to fill out the inquiry/order form. Once submitted, your formatted order slip is automatically copied—just paste and send it via DM on my Main Threads (<a href="https://www.threads.com/@mitya.xo" target="_blank" class="text-indigo-600 underline font-bold">@mitya.xo</a>) or TikTok (<a href="https://www.tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="text-pink-600 underline font-bold">@mitya.xo</a>) along with your payment/screenshots!
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-subcard rounded-2xl overflow-hidden border-2 border-white">
+                    <button type="button" onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-sm sm:text-base text-indigo-950 hover:bg-white/60 transition cursor-pointer">
+                        <span>2. Who can order Genshin Pilot services?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-indigo-600 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-body-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-indigo-900 font-semibold leading-relaxed border-t border-indigo-100 pt-3">
+                        Currently, Genshin Pilot services are open to <strong>Malaysian players only 🇲🇾</strong> while I build up reputation and trust. Regular quests (World Quests, Daily Commissions, and Archon Quests without boss fights) require <strong>RM0.50 upfront</strong> + pay whatever amount you desire after completion. Archon Quests involving major boss fights require <strong>RM10 upfront</strong>.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-subcard rounded-2xl overflow-hidden border-2 border-white">
+                    <button type="button" onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-sm sm:text-base text-indigo-950 hover:bg-white/60 transition cursor-pointer">
+                        <span>3. What Genshin services are NOT accepted right now?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-indigo-600 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-body-2" class="hidden px-5 pb-4 text-xs sm:text-sm text-indigo-900 font-semibold leading-relaxed border-t border-indigo-100 pt-3">
+                        For now, I do <strong>NOT</strong> accept Spiral Abyss, artifact farming, material farming, or domain farming. Only World Quests, Daily Commissions, and Archon Quests are accepted.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="glass-subcard rounded-2xl overflow-hidden border-2 border-white">
+                    <button type="button" onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-sm sm:text-base text-indigo-950 hover:bg-white/60 transition cursor-pointer">
+                        <span>4. What are the 3 screenshots required for Roblox Robux?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-indigo-600 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-body-3" class="hidden px-5 pb-4 text-xs sm:text-sm text-indigo-900 font-semibold leading-relaxed border-t border-indigo-100 pt-3">
+                        Before ordering Robux via Username, you must send <strong>3 screenshots</strong> showing: (1) Your Roblox account meets the <strong>18–20 age eligibility</strong> requirement, (2) <strong>Email Two-Step Verification (2SV)</strong> is enabled, and (3) Your <strong>Daily Robux purchase limit</strong> can receive the amount. Remember to hide sensitive personal info like your email address and verification codes!
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="glass-subcard rounded-2xl overflow-hidden border-2 border-white">
+                    <button type="button" onclick="toggleFaq(4)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-sm sm:text-base text-indigo-950 hover:bg-white/60 transition cursor-pointer">
+                        <span>5. What if your main Threads account gets banned?</span>
+                        <i id="faq-icon-4" class="fa-solid fa-chevron-down text-indigo-600 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-body-4" class="hidden px-5 pb-4 text-xs sm:text-sm text-indigo-900 font-semibold leading-relaxed border-t border-indigo-100 pt-3">
+                        No worries! You can follow and message my backup/alt account on Threads & Instagram at <a href="https://www.threads.com/@lilacmitya.exe" target="_blank" class="text-pink-600 underline font-bold">https://www.threads.com/@lilacmitya.exe</a> anytime in case my main (<a href="https://www.threads.com/@mitya.xo" target="_blank" class="text-indigo-600 underline font-bold">@mitya.xo</a>) ever gets restricted or banned.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- WAVE FOOTER -->
+    <footer class="relative mt-16 bg-periwinkle-950 text-indigo-100 pt-14 pb-10 z-10">
+        <!-- Decorative Top Wave SVG -->
+        <div class="absolute -top-10 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
+            <svg class="w-full h-11" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,60 C300,130 900,-10 1200,60 L1200,120 L0,120 Z" fill="#1f1d52"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 flex flex-col items-center space-y-6">
+            <div class="flex flex-col md:flex-row items-center justify-between w-full gap-6">
+                <!-- Left Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-indigo-900 border-2 border-indigo-400 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-2xl text-white">mitya.xo</span>
+                        <p class="text-xs text-indigo-300 font-semibold">Play more, Worry less ♡</p>
+                    </div>
+                </div>
+
+                <!-- Center Quick Links -->
+                <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-bold text-indigo-200">
+                    <button type="button" onclick="navigateTo('home')" class="hover:text-white transition cursor-pointer">Home</button>
+                    <button type="button" onclick="navigateTo('genshin')" class="hover:text-white transition cursor-pointer">Genshin Pilot</button>
+                    <button type="button" onclick="navigateTo('robux')" class="hover:text-white transition cursor-pointer">Roblox Robux</button>
+                    <button type="button" onclick="scrollToShared('testimonials-section')" class="hover:text-white transition cursor-pointer">Testimonials</button>
+                    <button type="button" onclick="scrollToShared('faq-section')" class="hover:text-white transition cursor-pointer">FAQ</button>
+                </div>
+
+                <!-- Right Threads Links -->
+                <div class="flex flex-wrap justify-center gap-2.5">
+                    <a href="https://www.threads.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="btn-lavender px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-brands fa-threads"></i>
+                        <span>Main: @mitya.xo</span>
+                    </a>
+                    <a href="https://www.threads.com/@lilacmitya.exe" target="_blank" rel="noopener noreferrer" class="btn-pink px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-brands fa-threads"></i>
+                        <span>Alt: @lilacmitya.exe</span>
+                    </a>
+                    <a href="https://tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="btn-pink px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-brands fa-tiktok"></i><span>TikTok: @mitya.xo</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="w-full border-t border-indigo-900 pt-5 text-center text-xs text-indigo-300 font-semibold">
+                © 2026 mitya.xo. All rights reserved. ♡ Thank you for supporting my small shop!
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODAL 1: CHANGE PROFILE PHOTO MODAL (FILE UPLOAD OR URL)
+         ========================================================= -->
+    <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-indigo-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl p-6 sm:p-7 max-w-md w-full space-y-5 relative">
+            <div class="flex items-center justify-between border-b border-indigo-200 pb-3">
+                <h3 class="font-display font-bold text-xl text-indigo-950">📷 Change Profile Photo</h3>
+                <button type="button" onclick="closePhotoModal()" class="w-8 h-8 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-900 flex items-center justify-center font-bold cursor-pointer">✕</button>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Option A: Upload Image File -->
+                <div class="glass-subcard rounded-2xl p-4 space-y-2">
+                    <label class="block text-xs font-extrabold text-indigo-950 uppercase">Option 1: Upload from Device</label>
+                    <input type="file" id="photo-file-input" accept="image/*" onchange="handlePhotoFileUpload(event)" class="block w-full text-xs text-indigo-900 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
+                </div>
+
+                <!-- Option B: Paste Image URL -->
+                <div class="glass-subcard rounded-2xl p-4 space-y-2">
+                    <label class="block text-xs font-extrabold text-indigo-950 uppercase">Option 2: Paste Image URL</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="photo-url-input" placeholder="https://example.com/avatar.png" class="flex-1 px-3 py-2 rounded-xl bg-white border border-indigo-200 text-xs font-semibold outline-none focus:border-indigo-500">
+                        <button type="button" onclick="applyPhotoUrl()" class="btn-lavender px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Apply</button>
+                    </div>
+                </div>
+
+                <!-- Reset to Default Mascot -->
+                <div class="flex items-center justify-between pt-1">
+                    <button type="button" onclick="resetProfilePhoto()" class="text-xs font-bold text-pink-600 hover:underline cursor-pointer">
+                        Reset to Default Chibi Mascot
+                    </button>
+                    <button type="button" onclick="closePhotoModal()" class="glass-pill px-4 py-1.5 rounded-full text-xs font-bold text-indigo-950 cursor-pointer">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: ORDER SLIP PREVIEW & DIRECT THREADS DM MODAL
+         ========================================================= -->
+    <div id="order-slip-modal" class="hidden fixed inset-0 z-50 bg-indigo-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl p-6 sm:p-7 max-w-lg w-full space-y-4 relative">
+            <div class="flex items-center justify-between border-b border-indigo-200 pb-3">
+                <h3 class="font-display font-bold text-xl text-indigo-950">✨ Order Slip Ready & Copied!</h3>
+                <button type="button" onclick="closeOrderSlipModal()" class="w-8 h-8 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-900 flex items-center justify-center font-bold cursor-pointer">✕</button>
+            </div>
+
+            <p id="order-slip-instructions" class="text-xs sm:text-sm text-indigo-900 font-semibold">
+                Your formatted order details have been copied to your clipboard! Open one of my Threads profiles below, tap <strong>Message</strong>, then paste your copied order slip and send it (don't forget any required screenshots!):
+            </p>
+
+            <pre id="order-slip-preview" class="bg-white/95 border-2 border-indigo-200 rounded-2xl p-4 text-xs font-mono text-indigo-950 whitespace-pre-wrap max-h-56 overflow-y-auto"></pre>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <a href="https://www.threads.com/@mitya.xo" target="_blank" rel="noopener noreferrer" class="flex-1 btn-lavender py-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-threads"></i>
+                    <span>Open Main (@mitya.xo)</span>
+                </a>
+                <a id="order-slip-alt-contact" href="https://www.threads.com/@lilacmitya.exe" target="_blank" rel="noopener noreferrer" class="flex-1 btn-pink py-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2">
+                    <i id="order-slip-alt-icon" class="fa-brands fa-threads"></i>
+                    <span id="order-slip-alt-label">DM Alt (@lilacmitya.exe)</span>
+                </a>
+            </div>
+
+            <div class="text-center">
+                <button type="button" onclick="copyOrderSlipAgain()" class="text-xs font-extrabold text-indigo-600 hover:underline cursor-pointer">
+                    <i class="fa-regular fa-copy mr-1"></i> Copy Slip Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 glass-pill bg-indigo-950/95 text-white border-2 border-indigo-300 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
+        <span class="text-pink-400 text-lg">♡</span>
+        <div>
+            <p id="toast-title" class="font-display font-bold text-sm text-white">Notice</p>
+            <p id="toast-desc" class="text-xs text-indigo-200">Action completed.</p>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. SPA NAVIGATION & VIEW SWITCHING
+           ========================================================= */
+        function navigateTo(viewName) {
+            const views = ['home', 'genshin', 'robux'];
+            views.forEach(v => {
+                const el = document.getElementById('view-' + v);
+                if (el) {
+                    if (v === viewName) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+                const navBtn = document.getElementById('nav-' + v);
+                if (navBtn) {
+                    if (v === viewName) {
+                        navBtn.classList.add('bg-indigo-100/90', 'text-indigo-950');
+                    } else {
+                        navBtn.classList.remove('bg-indigo-100/90');
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToShared(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        /* =========================================================
+           2. REPLACEABLE HERO PROFILE PHOTO (LOCALSTORAGE)
+           ========================================================= */
+        const PHOTO_STORAGE_KEY = 'mitya_xo_custom_profile_photo';
+
+        function applyProfilePhoto(src) {
+            const imgEl = document.getElementById('hero-custom-photo');
+            const svgEl = document.getElementById('hero-default-svg');
+            if (src) {
+                imgEl.src = src;
+                imgEl.classList.remove('hidden');
+                svgEl.classList.add('hidden');
+            } else {
+                imgEl.src = '';
+                imgEl.classList.add('hidden');
+                svgEl.classList.remove('hidden');
+            }
+        }
+
+        function openPhotoModal() {
+            document.getElementById('photo-modal').classList.remove('hidden');
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photo-modal').classList.add('hidden');
+        }
+
+        function handlePhotoFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                try {
+                    localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
+                } catch (err) {
+                    console.warn('Storage limit reached, displaying for current session.');
+                }
+                applyProfilePhoto(dataUrl);
+                closePhotoModal();
+                showToast('Profile Photo Updated! 📷', 'Your custom avatar is now displayed.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyPhotoUrl() {
+            const url = document.getElementById('photo-url-input').value.trim();
+            if (!url) return;
+            try {
+                localStorage.setItem(PHOTO_STORAGE_KEY, url);
+            } catch (err) {}
+            applyProfilePhoto(url);
+            closePhotoModal();
+            showToast('Profile Photo Updated! 📷', 'Your image URL has been applied.');
+        }
+
+        function resetProfilePhoto() {
+            localStorage.removeItem(PHOTO_STORAGE_KEY);
+            applyProfilePhoto(null);
+            closePhotoModal();
+            showToast('Reset Complete ♡', 'Restored default anime chibi mascot.');
+        }
+
+        /* =========================================================
+           3. ROBLOX ROBUX PRICELIST & SYNCED ORDER FORM
+           ========================================================= */
+        const robuxPackages = [
+            { robux: '100 Robux', price: 'RM5.00' },
+            { robux: '200 Robux', price: 'RM8.50' },
+            { robux: '300 Robux', price: 'RM12.50' },
+            { robux: '400 Robux', price: 'RM16.50' },
+            { robux: '500 Robux', price: 'RM19.50' },
+            { robux: '600 Robux', price: 'RM24.00' },
+            { robux: '700 Robux', price: 'RM28.00' },
+            { robux: '800 Robux', price: 'RM31.00' },
+            { robux: '900 Robux', price: 'RM34.00' },
+            { robux: '1,000 Robux', price: 'RM38.00' },
+            { robux: '1,500 Robux', price: 'RM55.00' },
+            { robux: '2,000 Robux', price: 'RM75.00' },
+            { robux: '3,000 Robux', price: 'RM110.00' },
+            { robux: '4,000 Robux', price: 'RM150.00' },
+            { robux: '5,000 Robux', price: 'RM185.00' }
+        ];
+
+        let selectedRobuxIndex = 0;
+
+        function renderRobuxPricelist() {
+            const grid = document.getElementById('robux-pricelist-grid');
+            const select = document.getElementById('r-package-select');
+            if (!grid || !select) return;
+
+            grid.innerHTML = '';
+            select.innerHTML = '';
+
+            robuxPackages.forEach((pkg, idx) => {
+                // Build interactive chip
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isSelected = idx === selectedRobuxIndex;
+                btn.className = isSelected
+                    ? 'rounded-2xl p-3 text-center border-2 border-pink-500 bg-white shadow-md transform scale-[1.02] transition cursor-pointer'
+                    : 'glass-subcard rounded-2xl p-3 text-center border-2 border-white hover:border-pink-300 hover:bg-white/90 transition cursor-pointer';
+                btn.innerHTML = `
+                    <div class="text-xs font-extrabold text-indigo-950">✦ ${pkg.robux}</div>
+                    <div class="font-display font-bold text-sm sm:text-base text-pink-600 mt-0.5">${pkg.price}</div>
+                `;
+                btn.onclick = () => {
+                    selectedRobuxIndex = idx;
+                    renderRobuxPricelist();
+                    select.value = String(idx);
+                    showToast('Package Selected ♡', `${pkg.robux} — ${pkg.price}`);
+                };
+                grid.appendChild(btn);
+
+                // Build dropdown option
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = `${pkg.robux} — ${pkg.price}`;
+                if (isSelected) opt.selected = true;
+                select.appendChild(opt);
+            });
+        }
+
+        function syncRobuxChipFromSelect() {
+            const select = document.getElementById('r-package-select');
+            selectedRobuxIndex = parseInt(select.value, 10) || 0;
+            renderRobuxPricelist();
+        }
+
+        /* =========================================================
+           4. GENSHIN & ROBUX INQUIRY SLIP GENERATION + CLIPBOARD
+           ========================================================= */
+        let latestFormattedSlip = '';
+
+        function updateGenshinUpfront() {
+            const val = document.getElementById('g-quest-type').value;
+            const badge = document.getElementById('g-upfront-display');
+            if (val.includes('RM10.00')) {
+                badge.textContent = 'RM10.00 Upfront (Archon Quest Boss Fight)';
+                badge.className = 'font-display font-bold text-base text-pink-600';
+            } else {
+                badge.textContent = 'RM0.50 Upfront (+ Pay What You Desire after)';
+                badge.className = 'font-display font-bold text-base text-indigo-700';
+            }
+        }
+
+        function handleFreePilotSubmit(e) {
+            e.preventDefault();
+            const handle = document.getElementById('fp-handle').value.trim();
+            const server = document.getElementById('fp-server').value;
+            const service = document.getElementById('fp-service').value;
+            const details = document.getElementById('fp-details').value.trim();
+            latestFormattedSlip =
+`♡ FREE GENSHIN PILOT REQUEST (mitya.xo) ♡
+• Threads / Instagram / TikTok: ${handle}
+• Server: ${server}
+• Service: ${service}
+• Details: ${details}
+• Payment: FREE — no payment required.
+• TikTok: https://tiktok.com/@mitya.xo
+• Note: I understand slots are limited and rush requests may not be accepted. I will be patient and respectful.`;
+            copyTextSafe(latestFormattedSlip);
+            openOrderSlipModal(latestFormattedSlip, 'tiktok');
+        }
+
+        function handleGenshinSubmit(e) {
+            e.preventDefault();
+            const handle = document.getElementById('g-handle').value.trim();
+            const server = document.getElementById('g-server').value;
+            const questType = document.getElementById('g-quest-type').value;
+            const details = document.getElementById('g-details').value.trim();
+
+            latestFormattedSlip =
+`✦ GENSHIN PILOT INQUIRY (mitya.xo) ✦
+• Threads / Instagram / TikTok: ${handle}
+• Server: ${server} (Malaysian Player 🇲🇾)
+• Quest Type: ${questType}
+• Quest Details: ${details}
+• TikTok: https://tiktok.com/@mitya.xo
+• Terms Confirmed: Upfront payment ready & no Abyss/artifact/material/domain farming.`;
+
+            copyTextSafe(latestFormattedSlip);
+            openOrderSlipModal(latestFormattedSlip);
+        }
+
+        function handleRobuxSubmit(e) {
+            e.preventDefault();
+            const username = document.getElementById('r-username').value.trim();
+            const socialHandle = document.getElementById('r-social-handle').value.trim();
+            const display = document.getElementById('r-display').value.trim();
+            const pkg = robuxPackages[selectedRobuxIndex];
+            const link = document.getElementById('r-profile-link').value.trim();
+
+            latestFormattedSlip =
+`✦ ROBUX ORDER FORM — VIA USERNAME (mitya.xo) ✦
+• Roblox Username: ${username}
+• Threads / Instagram / TikTok: ${socialHandle}
+• Display Name: ${display}
+• Amount of Robux: ${pkg.robux} (${pkg.price})
+• Roblox Profile Link: ${link}
+• TikTok: https://tiktok.com/@mitya.xo
+• Screenshot Proof (3): Ready (18-20 Age Eligibility, Email 2SV, Daily Robux Limit — sensitive info hidden)`;
+
+            copyTextSafe(latestFormattedSlip);
+            openOrderSlipModal(latestFormattedSlip);
+        }
+
+
+        function handleVouchSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('vouch-name').value.trim();
+            const service = document.getElementById('vouch-service').value;
+            const rating = document.getElementById('vouch-rating').value;
+            const review = document.getElementById('vouch-review').value.trim();
+            latestFormattedSlip =
+`♡ CUSTOMER VOUCH & SERVICE RATING — mitya.xo ♡
+• Customer: ${name}
+• Service ordered: ${service}
+• Rating: ${rating}
+• Feedback: ${review}
+• Permission to display publicly: Yes
+Thank you for letting me serve you! ♡`;
+            copyTextSafe(latestFormattedSlip);
+            openOrderSlipModal(latestFormattedSlip, 'vouch');
+        }
+
+        function copyTextSafe(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                if (navigator.clipboard) navigator.clipboard.writeText(text);
+            }
+            document.body.removeChild(ta);
+        }
+
+        function openOrderSlipModal(slipText, contactType = 'threads') {
+            document.getElementById('order-slip-preview').textContent = slipText;
+
+            const instructions = document.getElementById('order-slip-instructions');
+            const altContact = document.getElementById('order-slip-alt-contact');
+            const altIcon = document.getElementById('order-slip-alt-icon');
+            const altLabel = document.getElementById('order-slip-alt-label');
+
+            if (contactType === 'vouch') {
+                instructions.innerHTML = 'Your vouch has been copied! Open my TikTok profile, tap <strong>Message</strong>, then paste your feedback and send it. I will review it before adding it to the public vouch section ♡';
+                altContact.href = 'https://www.tiktok.com/@mitya.xo';
+                altIcon.className = 'fa-brands fa-tiktok';
+                altLabel.textContent = 'Send Vouch on TikTok (@mitya.xo)';
+                showToast('Vouch Copied! ♡', 'Send your rating and feedback to mitya.xo on TikTok.');
+            } else if (contactType === 'tiktok') {
+                instructions.innerHTML = 'Your free pilot request has been copied to your clipboard! Open my TikTok profile, tap <strong>Message</strong>, then paste your copied request and send it ♡';
+                altContact.href = 'https://www.tiktok.com/@mitya.xo';
+                altIcon.className = 'fa-brands fa-tiktok';
+                altLabel.textContent = 'Message on TikTok (@mitya.xo)';
+                showToast('Free Pilot Request Copied! ♡', 'Open my TikTok profile, tap Message, and paste your request.');
+            } else {
+                instructions.innerHTML = 'Your formatted order details have been copied to your clipboard! Open my TikTok profile, tap <strong>Message</strong>, then paste your copied order slip and send it (don\'t forget any required screenshots!). You can also use my Main Threads profile:';
+                altContact.href = 'https://www.tiktok.com/@mitya.xo';
+                altIcon.className = 'fa-brands fa-tiktok';
+                altLabel.textContent = 'Message on TikTok (@mitya.xo)';
+                showToast('Order Slip Copied! ♡', 'Open my TikTok profile, tap Message, and paste your order slip.');
+            }
+
+            document.getElementById('order-slip-modal').classList.remove('hidden');
+        }
+
+        function closeOrderSlipModal() {
+            document.getElementById('order-slip-modal').classList.add('hidden');
+        }
+
+        function copyOrderSlipAgain() {
+            if (latestFormattedSlip) {
+                copyTextSafe(latestFormattedSlip);
+                showToast('Copied Again! ♡', 'Order slip copied to clipboard.');
+            }
+        }
+
+        /* =========================================================
+           5. TESTIMONIALS CAROUSEL & FAQ ACCORDION
+           ========================================================= */
+        const testimonialsData = [
+            {
+                leftMsg: '"ada masukk , thankyouu awaknyaaa 💕💕"',
+                leftUser: '- vqnillaaa ♡',
+                rightMsg: '"sama2, thank you beli kat saya 💕💕 ♡"',
+                rightUser: '- mitya.xo ♡',
+                badge: 'Roblox Robux',
+                amount: 'Completed',
+                detail: 'Robux top-up via username credited safely!',
+                buyer: 'Customer: vqnillaaa ♡',
+                note: 'sama2, thank you beli kat saya 💕'
+            },
+            {
+                leftMsg: '"archon quest siap laju gila, thank youu mitya!! ✨"',
+                leftUser: '- nurul_gi ♡',
+                rightMsg: '"sama2 awak! thank you support pilot saya ♡"',
+                rightUser: '- mitya.xo ♡',
+                badge: 'Genshin Pilot',
+                amount: 'RM0.50 + Tip',
+                detail: 'Archon Quest & Daily Commissions cleared!',
+                buyer: 'Customer: nurul_gi ♡',
+                note: 'Thank you for trusting my piloting service! ♡'
+            },
+            {
+                leftMsg: '"trusted seller 100%, proses cepat & friendly 💖"',
+                leftUser: '- aisyah.rblx ♡',
+                rightMsg: '"terima kasih banyakk beli kat kedai saya ♡"',
+                rightUser: '- mitya.xo ♡',
+                badge: '500 Robux',
+                amount: 'RM19.50',
+                detail: '500 Robux delivered smoothly via username!',
+                buyer: 'Customer: aisyah.rblx ♡',
+                note: 'Play more, Worry less ♡'
+            }
+        ];
+
+        let activeTesti = 0;
+
+        function renderTestimonial() {
+            const item = testimonialsData[activeTesti];
+            document.getElementById('testi-left-msg').textContent = item.leftMsg;
+            document.getElementById('testi-left-user').textContent = item.leftUser;
+            document.getElementById('testi-right-msg').textContent = item.rightMsg;
+            document.getElementById('testi-right-user').textContent = item.rightUser;
+            document.getElementById('testi-proof-badge').textContent = item.badge;
+            document.getElementById('testi-proof-amount').textContent = item.amount;
+            document.getElementById('testi-proof-detail').textContent = item.detail;
+            document.getElementById('testi-proof-buyer').textContent = item.buyer;
+            document.getElementById('testi-proof-note').textContent = item.note;
+
+            document.querySelectorAll('.testi-dot').forEach((dot, idx) => {
+                if (idx === activeTesti) {
+                    dot.classList.remove('bg-indigo-300');
+                    dot.classList.add('bg-indigo-600', 'scale-125');
+                } else {
+                    dot.classList.remove('bg-indigo-600', 'scale-125');
+                    dot.classList.add('bg-indigo-300');
+                }
+            });
+        }
+
+        function changeTestimonial(dir) {
+            activeTesti = (activeTesti + dir + testimonialsData.length) % testimonialsData.length;
+            renderTestimonial();
+        }
+
+        function setTestimonial(idx) {
+            activeTesti = idx;
+            renderTestimonial();
+        }
+
+        function toggleFaq(index) {
+            const body = document.getElementById('faq-body-' + index);
+            const icon = document.getElementById('faq-icon-' + index);
+            if (!body || !icon) return;
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        /* =========================================================
+           6. TOAST UTILITY & INIT
+           ========================================================= */
+        let toastTimer = null;
+        function showToast(title, desc) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+            banner.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('translate-y-24', 'opacity-0');
+            }, 3400);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Restore saved custom profile photo if available
+            const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
+            if (savedPhoto) {
+                applyProfilePhoto(savedPhoto);
+            }
+            renderRobuxPricelist();
+            renderTestimonial();
+        });
+    </script>
+</body>
+</html>
