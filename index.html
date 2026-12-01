@@ -104,7 +104,7 @@
           <span>I give mitya.xo permission to share this feedback publicly as a customer vouch. (Optional)</span>
         </label>
         <button type="submit" class="pink w-full rounded-full py-4 font-extrabold text-lg"><i class="fa-solid fa-paper-plane mr-2"></i>Generate my vouch</button>
-        <p class="text-xs text-center text-indigo-700 font-bold">Your vouch is saved to the website database as pending. It only appears publicly after mitya.xo approves it, and only if you allow public sharing.</p>
+        <p class="text-xs text-center text-indigo-700 font-bold">Your feedback is not posted automatically. You can review the message before sending it to TikTok.</p>
       </form>
       <div id="result" class="hidden max-w-2xl mx-auto mt-6 subglass rounded-2xl p-5">
         <h3 class="display text-xl font-bold text-indigo-950">Your vouch is ready! ♡</h3>
@@ -124,12 +124,18 @@
         <h2 class="display text-3xl sm:text-4xl font-bold text-indigo-950">Customer vouches</h2>
         <p class="text-sm font-bold text-indigo-700 mt-2">A little appreciation wall for everyone who has supported my service ♡</p>
       </div>
-      <div id="reviewsStatus" class="text-center text-sm font-bold text-indigo-700 mb-4" aria-live="polite">Loading approved customer vouches…</div>
-      <div id="reviewsList" class="grid sm:grid-cols-2 gap-4">
+      <div class="grid sm:grid-cols-2 gap-4">
         <article class="review-card text-center">
-          <div class="text-pink-500 text-2xl">♡</div>
-          <p class="font-extrabold text-indigo-950 mt-2">Your review could be here!</p>
-          <p class="text-sm text-indigo-700 mt-1">Approved customer vouches will appear here.</p>
+          <div class="text-amber-400 tracking-widest text-xl">★★★★★</div>
+          <p class="font-extrabold text-indigo-950 mt-2">Your vouch could be here!</p>
+          <p class="text-sm text-indigo-700 mt-1">Once a customer gives permission and sends their feedback, I can add it here.</p>
+          <span class="inline-block mt-3 text-xs font-extrabold text-pink-600">♡ mitya.xo</span>
+        </article>
+        <article class="review-card text-center">
+          <div class="text-amber-400 tracking-widest text-xl">♡ ♡ ♡</div>
+          <p class="font-extrabold text-indigo-950 mt-2">Thank you for supporting my small shop</p>
+          <p class="text-sm text-indigo-700 mt-1">Every honest review helps me improve and build trust. I appreciate you!</p>
+          <span class="inline-block mt-3 text-xs font-extrabold text-pink-600">♡ mitya.xo</span>
         </article>
       </div>
     </section>
@@ -141,15 +147,7 @@
     </footer>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // Add your Supabase Project URL and anon/public key here after setup.
-    // Never put a service_role key in this public website.
-    const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
-    const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
-    const supabaseReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
-    const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
     let selectedRating = 0;
     const stars = [...document.querySelectorAll('.star')];
     const ratingText = document.getElementById('ratingText');
@@ -166,96 +164,35 @@
     }
     stars.forEach(star => star.addEventListener('click', () => setRating(Number(star.dataset.rating))));
 
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-      })[char]);
-    }
-
-    async function loadApprovedVouches() {
-      const status = document.getElementById('reviewsStatus');
-      const list = document.getElementById('reviewsList');
-      if (!db) {
-        status.textContent = 'Database setup needed: add your Supabase URL and anon key to activate saved vouches.';
-        return;
-      }
-      const { data, error } = await db
-        .from('customer_vouches')
-        .select('customer_name, service, rating, feedback, created_at')
-        .eq('status', 'approved')
-        .eq('public_permission', true)
-        .order('created_at', { ascending: false });
-      if (error) {
-        status.textContent = 'Could not load reviews right now. Please try again later.';
-        console.error(error);
-        return;
-      }
-      if (!data || data.length === 0) {
-        status.textContent = 'No approved vouches yet — your review could be the first! ♡';
-        list.innerHTML = '';
-        return;
-      }
-      status.textContent = `${data.length} approved customer vouch${data.length === 1 ? '' : 'es'} ♡`;
-      list.innerHTML = data.map(item => `
-        <article class="review-card">
-          <div class="text-amber-400 tracking-widest text-xl" aria-label="${Number(item.rating)} out of 5 stars">${'★'.repeat(Number(item.rating))}${'☆'.repeat(5-Number(item.rating))}</div>
-          <p class="font-extrabold text-indigo-950 mt-2">${escapeHtml(item.customer_name)}</p>
-          <p class="text-xs font-extrabold text-pink-600 mt-1">${escapeHtml(item.service)}</p>
-          <p class="text-sm text-indigo-800 mt-3 whitespace-pre-wrap break-words">${escapeHtml(item.feedback)}</p>
-          <span class="inline-block mt-4 text-xs font-extrabold text-pink-600">♡ mitya.xo</span>
-        </article>`).join('');
-    }
-
-    document.getElementById('vouchForm').addEventListener('submit', async event => {
+    document.getElementById('vouchForm').addEventListener('submit', event => {
       event.preventDefault();
       if (!selectedRating) {
         ratingText.textContent = 'Please choose a star rating first ♡';
         ratingText.classList.add('text-pink-600');
         return;
       }
-      if (!db) {
-        alert('The vouch database is not connected yet. The website owner needs to finish the Supabase setup first.');
-        return;
-      }
-
-      const submitButton = event.currentTarget.querySelector('button[type="submit"]');
-      const originalButtonText = submitButton.innerHTML;
-      submitButton.disabled = true;
-      submitButton.textContent = 'Submitting… ♡';
-
-      const entry = {
-        customer_name: document.getElementById('customer').value.trim(),
-        service: document.getElementById('service').value,
-        rating: selectedRating,
-        feedback: document.getElementById('feedback').value.trim(),
-        public_permission: document.getElementById('permission').checked,
-        status: 'pending'
-      };
-
-      const { error } = await db.from('customer_vouches').insert(entry);
-      submitButton.disabled = false;
-      submitButton.innerHTML = originalButtonText;
-
-      if (error) {
-        alert('Sorry, your vouch could not be submitted. Please try again later.');
-        console.error(error);
-        return;
-      }
-
+      const customer = document.getElementById('customer').value.trim();
+      const service = document.getElementById('service').value;
+      const feedback = document.getElementById('feedback').value.trim();
+      const permission = document.getElementById('permission').checked ? 'Yes, you may share my feedback publicly.' : 'No public-sharing permission given.';
+      const message = `♡ mitya.xo customer vouch ♡\n\nName: ${customer}\nService: ${service}\nRating: ${'★'.repeat(selectedRating)}${'☆'.repeat(5-selectedRating)} (${selectedRating}/5)\nFeedback: ${feedback}\n\n${permission}`;
+      document.getElementById('generated').value = message;
       document.getElementById('result').classList.remove('hidden');
-      document.getElementById('result').innerHTML = `
-        <div class="text-center py-2">
-          <div class="text-3xl text-pink-500">♡ ✧ ♡</div>
-          <h3 class="display text-2xl font-bold text-indigo-950 mt-2">Thank you for your vouch!</h3>
-          <p class="text-sm font-bold text-indigo-700 mt-2">Your review has been submitted and saved. It will appear in the customer vouches section after mitya.xo approves it.</p>
-          <p class="text-xs text-indigo-600 font-bold mt-3">If you gave permission for public sharing, your review can be displayed once approved.</p>
-        </div>`;
-      event.currentTarget.reset();
-      setRating(0);
       document.getElementById('result').scrollIntoView({behavior:'smooth', block:'center'});
     });
 
-    loadApprovedVouches();
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = document.getElementById('generated').value;
+      const status = document.getElementById('copyStatus');
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied! Now open TikTok and send your vouch ♡';
+      } catch (error) {
+        const field = document.getElementById('generated');
+        field.focus(); field.select();
+        status.textContent = 'Select and copy the message above, then send it on TikTok ♡';
+      }
+    });
   </script>
 </body>
 </html>
