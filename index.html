@@ -67,7 +67,7 @@
       <div class="text-center mb-7">
         <span class="text-pink-500 text-2xl">♡ ✧ ♡</span>
         <h2 class="display text-3xl sm:text-4xl font-bold text-indigo-950 mt-1">Rate my service</h2>
-        <p class="text-sm sm:text-base font-bold text-indigo-700 mt-2">Fill in the details below, then send your vouch to my TikTok DM.</p>
+        <p class="text-sm sm:text-base font-bold text-indigo-700 mt-2">Fill in the details below, generate your vouch, then copy and send it to me on TikTok or Threads DM.</p>
       </div>
       <form id="vouchForm" class="max-w-2xl mx-auto space-y-5">
         <div>
@@ -104,15 +104,16 @@
           <span>I give mitya.xo permission to share this feedback publicly as a customer vouch. (Optional)</span>
         </label>
         <button type="submit" class="pink w-full rounded-full py-4 font-extrabold text-lg"><i class="fa-solid fa-paper-plane mr-2"></i>Generate my vouch</button>
-        <p class="text-xs text-center text-indigo-700 font-bold">Your feedback is not posted automatically. You can review the message before sending it to TikTok.</p>
+        <p class="text-xs text-center text-indigo-700 font-bold">Your vouch is not sent automatically. Copy it first, then paste it into my TikTok or Threads DM.</p>
       </form>
       <div id="result" class="hidden max-w-2xl mx-auto mt-6 subglass rounded-2xl p-5">
         <h3 class="display text-xl font-bold text-indigo-950">Your vouch is ready! ♡</h3>
-        <p class="text-sm font-bold text-indigo-700 mt-1 mb-3">Copy the message below, then send it to my TikTok inbox.</p>
+        <p class="text-sm font-bold text-indigo-700 mt-1 mb-3">Copy the message below, then choose TikTok or Threads to send it to my inbox.</p>
         <textarea id="generated" rows="7" readonly></textarea>
         <div class="grid sm:grid-cols-2 gap-3 mt-3">
           <button id="copyBtn" type="button" class="primary rounded-full py-3 font-extrabold"><i class="fa-regular fa-copy mr-2"></i>Copy vouch</button>
-          <a class="pink rounded-full py-3 text-center font-extrabold" href="https://www.tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok mr-2"></i>Open TikTok DM</a>
+          <a class="pink rounded-full py-3 text-center font-extrabold" href="https://www.tiktok.com/@mitya.xo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok mr-2"></i>Open TikTok</a>
+          <a class="primary rounded-full py-3 text-center font-extrabold" href="https://www.threads.com/@mitya.xo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-threads mr-2"></i>Open Threads</a>
         </div>
         <p id="copyStatus" class="text-xs text-center text-indigo-700 font-bold mt-3" aria-live="polite"></p>
       </div>
@@ -186,11 +187,11 @@
       const status = document.getElementById('copyStatus');
       try {
         await navigator.clipboard.writeText(text);
-        status.textContent = 'Copied! Now open TikTok and send your vouch ♡';
+        status.textContent = 'Copied! Open TikTok or Threads, then paste your vouch into my DM ♡';
       } catch (error) {
         const field = document.getElementById('generated');
         field.focus(); field.select();
-        status.textContent = 'Select and copy the message above, then send it on TikTok ♡';
+        status.textContent = 'Select and copy the message above, then paste it into my TikTok or Threads DM ♡';
       }
     });
   </script>
